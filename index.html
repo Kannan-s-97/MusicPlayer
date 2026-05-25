@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA - Premium Music Player</title>
+  <meta name="description" content="A state-of-the-art glassmorphic music player web application. Stream online high-fidelity tracks or play local files with full playback control, custom visualizers, and visual excellence.">
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Glowing Orbs for Aesthetics -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5v14M22 8v8M7 8v8M2 10v4" />
+          </svg>
+        </div>
+        <span class="logo-text">AURA</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-tab="home" id="nav-home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Home
+        </a>
+        <a href="#" class="nav-item" data-tab="search" id="nav-search">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          Search
+        </a>
+        <a href="#" class="nav-item" data-tab="favorites" id="nav-favorites">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          Favorites
+        </a>
+        <a href="#" class="nav-item" data-tab="queue" id="nav-queue-tab">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Active Queue
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Playlists section -->
+      <div class="sidebar-section">
+        <h4 class="section-title">Playlists</h4>
+        <div class="playlist-list">
+          <a href="#" class="playlist-item active" id="playlist-all">
+            <svg class="playlist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+            All Tracks
+          </a>
+          <a href="#" class="playlist-item" id="playlist-trending">
+            <svg class="playlist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m22 7-8.5 8.5-5-5L2 17"/><polyline points="16 7 22 7 22 13"/>
+            </svg>
+            Trending Hits
+          </a>
+          <a href="#" class="playlist-item" id="playlist-instrumental">
+            <svg class="playlist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5v14M22 8v8M7 8v8M2 10v4" />
+            </svg>
+            High Energy
+          </a>
+        </div>
+      </div>
+
+      <!-- Mode switcher (Online Cloudinary Streaming vs Local Files) -->
+      <div class="mode-switcher-container">
+        <div class="switcher-label-row">
+          <span class="switcher-text">Play From</span>
+          <span class="switcher-mode-val" id="current-source-mode">Cloudinary CDN</span>
+        </div>
+        <div class="switch-btn-track" id="source-toggle">
+          <div class="switch-handle"></div>
+          <span class="switch-btn-option active-opt">Online</span>
+          <span class="switch-btn-option">Local</span>
+        </div>
+      </div>
+
+      <!-- Current Profile Card -->
+      <div class="user-profile-card">
+        <div class="avatar">A</div>
+        <div class="user-info">
+          <span class="username">Aesthetic User</span>
+          <span class="user-plan">Premium Member</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Sticky Header -->
+      <header class="main-header">
+        <div class="header-navigation">
+          <button class="nav-arrow" id="header-back" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          <button class="nav-arrow" id="header-forward" title="Forward">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="search-bar-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="global-search-input" placeholder="Search by songs, artists, or keywords..." autocomplete="off">
+          <button class="clear-search-btn" id="clear-search-btn" style="display: none;">&times;</button>
+        </div>
+
+        <div class="quick-status">
+          <span class="status-badge live">
+            <span class="dot"></span>
+            Online High-Fi Stream
+          </span>
+        </div>
+      </header>
+
+      <!-- TAB: Home (Default Panel) -->
+      <section class="content-tab-panel active" id="tab-home">
+        
+        <!-- Billboard Hero Card (Glassmorphic Banner) -->
+        <div class="hero-billboard" id="billboard-container">
+          <div class="hero-overlay"></div>
+          <div class="hero-cover-bg" id="hero-cover-bg" style="background-image: url('assets/god_mode.png');"></div>
+          <div class="hero-badge">FEATURED ALBUM</div>
+          <h2 class="hero-title" id="hero-title">God Mode</h2>
+          <p class="hero-artist" id="hero-artist">Anirudh Ravichander</p>
+          <p class="hero-description">Experience the hyper-energetic, cinematic synth masterpiece crafted for high adrenaline and ultimate hype.</p>
+          <div class="hero-actions">
+            <button class="hero-play-btn" id="hero-play-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              Play Now
+            </button>
+            <button class="hero-fav-btn" id="hero-favorite-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Playlist Tracklist -->
+        <div class="songs-section">
+          <div class="songs-header-row">
+            <h3 class="songs-heading" id="tracks-list-title">All Tracks</h3>
+            <div class="tracklist-actions">
+              <button class="action-pill active" id="btn-show-all-songs">All</button>
+              <button class="action-pill" id="btn-show-favorites">Favorites</button>
+            </div>
+          </div>
+
+          <!-- Songs Table -->
+          <div class="table-container">
+            <table class="tracks-table">
+              <thead>
+                <tr>
+                  <th class="col-num">#</th>
+                  <th class="col-title">Title</th>
+                  <th class="col-artist">Artist</th>
+                  <th class="col-album">Category</th>
+                  <th class="col-fav"><span class="table-fav-hdr">Fav</span></th>
+                  <th class="col-dur">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="duration-header-icon">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="songs-tbody">
+                <!-- Loaded dynamically by JS, but will print visual skeleton instantly -->
+                <tr class="skeleton-row"><td colspan="6">Loading high-fidelity audio library...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section: Recommended Playlists Cards -->
+        <div class="playlists-cards-section">
+          <h3 class="songs-heading">Explore Vibes</h3>
+          <div class="cards-grid">
+            <div class="playlist-card" data-playlist="all">
+              <div class="card-image-wrapper">
+                <img src="assets/god_mode.png" alt="All Tracks" class="card-img" id="card-img-all">
+                <button class="card-play-hover" title="Play Playlist">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </button>
+              </div>
+              <span class="card-title">Full Mix</span>
+              <span class="card-sub">All 7 curated high-fi tracks</span>
+            </div>
+
+            <div class="playlist-card" data-playlist="trending">
+              <div class="card-image-wrapper">
+                <img src="assets/aura.png" alt="Trending Hits" class="card-img" id="card-img-trending">
+                <button class="card-play-hover" title="Play Playlist">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </button>
+              </div>
+              <span class="card-title">Trending Aura</span>
+              <span class="card-sub">Top picks for maximum vibe</span>
+            </div>
+
+            <div class="playlist-card" data-playlist="instrumental">
+              <div class="card-image-wrapper">
+                <img src="assets/verappa.png" alt="High Energy" class="card-img" id="card-img-instrumental">
+                <button class="card-play-hover" title="Play Playlist">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </button>
+              </div>
+              <span class="card-title">High Energy</span>
+              <span class="card-sub">Elevate your auditory senses</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Search Panel -->
+      <section class="content-tab-panel" id="tab-search">
+        <div class="search-panel-header">
+          <h3>Search Results</h3>
+          <span class="search-results-count" id="search-results-count">Type in the header search bar above...</span>
+        </div>
+        <div class="search-results-grid" id="search-results-grid">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="search-empty-state" id="search-empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <p>Start searching for your favorite tracks or artists.</p>
+        </div>
+      </section>
+
+      <!-- TAB: Favorites Panel -->
+      <section class="content-tab-panel" id="tab-favorites">
+        <div class="favorites-hero">
+          <div class="fav-hero-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </div>
+          <div class="fav-hero-details">
+            <span class="fav-badge">PLAYLIST</span>
+            <h2>My Favorites</h2>
+            <p id="fav-count-desc">0 tracks favorited</p>
+          </div>
+        </div>
+
+        <div class="favorites-tracklist">
+          <div class="table-container">
+            <table class="tracks-table">
+              <thead>
+                <tr>
+                  <th class="col-num">#</th>
+                  <th class="col-title">Title</th>
+                  <th class="col-artist">Artist</th>
+                  <th class="col-album">Category</th>
+                  <th class="col-fav"><span class="table-fav-hdr">Fav</span></th>
+                  <th class="col-dur">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="duration-header-icon">
+                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="favorites-tbody">
+                <!-- Dynamically updated -->
+                <tr class="empty-fav-row"><td colspan="6">No favorites added yet. Tap the heart icons on any song to add them!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Queue Panel -->
+      <section class="content-tab-panel" id="tab-queue">
+        <div class="queue-header-row">
+          <div>
+            <h3>Active Playback Queue</h3>
+            <p class="queue-subtitle">Reorder or select tracks dynamically</p>
+          </div>
+          <button class="clear-queue-btn" id="btn-clear-queue">Clear Queue</button>
+        </div>
+
+        <div class="queue-section">
+          <h4>Currently Playing</h4>
+          <div class="queue-current-card" id="queue-current-playing-card">
+            <!-- Dynamically populated -->
+          </div>
+
+          <h4 class="up-next-hdr">Up Next</h4>
+          <div class="queue-list" id="queue-next-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Right Sidebar Panel: Visualizer & Live Lyrics -->
+    <aside class="right-panel" id="right-panel">
+      <div class="panel-header">
+        <h3 class="panel-title" id="panel-tab-title">Auditory Visualizer</h3>
+        <div class="panel-tabs">
+          <button class="panel-tab-btn active" id="btn-tab-visualizer" title="Equalizer Visualizer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5v14M22 8v8M7 8v8M2 10v4" />
+            </svg>
+          </button>
+          <button class="panel-tab-btn" id="btn-tab-lyrics" title="Live Synced Lyrics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab View: Visualizer -->
+      <div class="right-tab-content active" id="right-content-visualizer">
+        <!-- Interactive Album Art Circle -->
+        <div class="visualizer-art-wrapper">
+          <div class="art-ring ring-outer"></div>
+          <div class="art-ring ring-middle"></div>
+          <div class="art-ring ring-inner"></div>
+          <img src="assets/god_mode.png" alt="Current Track Art" class="visualizer-art" id="visualizer-current-art">
+          
+          <!-- Miniature dancing badge -->
+          <div class="mini-equalizer-badge" id="mini-equalizer-badge">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="track-details-block text-center">
+          <h3 class="track-title-label" id="visualizer-current-title">God Mode</h3>
+          <p class="track-artist-label" id="visualizer-current-artist">Anirudh Ravichander</p>
+        </div>
+
+        <!-- 3D Equalizer Spectrum Bars -->
+        <div class="equalizer-bars-container" id="equalizer-container">
+          <!-- 30 visualizer bars generated dynamically or represented statically in CSS -->
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+
+        <!-- Audio Format details -->
+        <div class="audio-format-badge">
+          <span class="badge-tag">FLAC</span>
+          <span class="badge-freq">24-Bit / 96kHz</span>
+          <span class="badge-source" id="source-badge">CDN Stream</span>
+        </div>
+      </div>
+
+      <!-- Tab View: Lyrics -->
+      <div class="right-tab-content" id="right-content-lyrics">
+        <div class="lyrics-container" id="lyrics-scroll-box">
+          <!-- Sync lyrics displayed dynamically by JS -->
+          <p class="lyric-line previous">Let the aura fill the atmosphere...</p>
+          <p class="lyric-line active">Unleashing God Mode, feel the adrenaline rise!</p>
+          <p class="lyric-line next">Feel the heavy baseline hitting your spine.</p>
+          <p class="lyric-line">Synthesizers glowing in the crimson red night...</p>
+          <p class="lyric-line">This is the raga of revenge, breaking the ties.</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Bottom Player Floating Bar -->
+  <footer class="player-bar">
+    <!-- Track Info (Left) -->
+    <div class="player-track-info">
+      <img src="assets/god_mode.png" alt="Current Play" class="player-cover-art" id="player-current-art">
+      <div class="player-text-details">
+        <div class="marquee-wrapper">
+          <div class="player-song-title marquee" id="player-current-title">God Mode</div>
+        </div>
+        <div class="player-song-artist" id="player-current-artist">Anirudh Ravichander</div>
+      </div>
+      <button class="player-fav-btn" id="player-heart-btn" title="Add to Favorites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Playback Controls + Seek Bar (Middle) -->
+    <div class="player-controls-container">
+      <div class="control-buttons">
+        <button class="ctrl-btn" id="ctrl-shuffle" title="Shuffle Tracks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="ctrl-prev" title="Previous Song">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2" height="16"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn play-circle-btn" id="ctrl-play-pause" title="Play">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="play-svg" id="global-play-icon">
+            <polygon points="6 3 20 12 6 21 6 3"/>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" class="pause-svg" id="global-pause-icon" style="display: none;">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="ctrl-next" title="Next Song">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="2" height="16"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="ctrl-repeat" title="Repeat Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span class="repeat-indicator" id="repeat-indicator-badge">1</span>
+        </button>
+      </div>
+
+      <!-- Seek Bar -->
+      <div class="progress-bar-wrapper">
+        <span class="time-label" id="current-time">0:00</span>
+        <div class="progress-track" id="progress-slider-container">
+          <div class="progress-fill" id="progress-bar-fill"></div>
+          <div class="progress-handle" id="progress-bar-handle"></div>
+        </div>
+        <span class="time-label" id="total-duration">0:00</span>
+      </div>
+    </div>
+
+    <!-- Extra Tools & Volume (Right) -->
+    <div class="player-extra-tools">
+      <button class="extra-btn" id="btn-toggle-lyrics-panel" title="Toggle Lyrics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+
+      <button class="extra-btn active" id="btn-toggle-visualizer-panel" title="Toggle Visualizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="17" x2="9" y2="10"/>
+          <line x1="15" y1="17" x2="15" y2="7"/><line x1="12" y1="17" x2="12" y2="13"/>
+        </svg>
+      </button>
+
+      <div class="volume-slider-wrapper">
+        <button class="extra-btn" id="btn-mute" title="Mute/Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="vol-icon-high">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="vol-icon-muted" style="display: none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <div class="volume-track" id="volume-slider-container">
+          <div class="volume-fill" id="volume-fill-bar" style="width: 80%;"></div>
+          <div class="volume-handle" id="volume-handle-circle" style="left: 80%;"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Premium Detail Modal Popup (Vector Cute Model View) -->
+  <div class="vector-modal-overlay" id="songs-played-modal">
+    <!-- Close trigger background -->
+    <div class="vector-modal-close-trigger" id="btn-close-vector-modal"></div>
+    
+    <!-- Cartoon Clouds Background Aesthetic -->
+    <div class="modal-cloud cloud-1"></div>
+    <div class="modal-cloud cloud-2"></div>
+    <div class="modal-cloud cloud-3"></div>
+    
+    <div class="vector-card">
+      <!-- Close floating cross -->
+      <button class="vector-card-close-btn" id="vector-card-close-btn">&times;</button>
+      
+      <!-- Top Half Cover Container (Yellow) -->
+      <div class="vector-cover-area">
+        <!-- Floating Heart red speech bubble -->
+        <div class="vector-heart-bubble" id="vector-modal-heart" title="Toggle Favorite">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        
+        <!-- Floating Visualizer capsule (Left) -->
+        <div class="vector-visualizer-capsule">
+          <div class="capsule-wave">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        
+        <!-- Floating Rating Stars capsule (Right) -->
+        <div class="vector-rating-capsule" id="vector-modal-rating-stars">
+          <span class="modal-star" data-index="1">&#9733;</span>
+          <span class="modal-star" data-index="2">&#9733;</span>
+          <span class="modal-star" data-index="3">&#9733;</span>
+          <span class="modal-star" data-index="4">&#9733;</span>
+          <span class="modal-star" data-index="5">&#9733;</span>
+        </div>
+        
+        <!-- Album cover art frame styled with a cute music note overlay -->
+        <div class="vector-art-frame">
+          <img src="assets/god_mode.png" alt="Art" id="vector-modal-art-image">
+          <div class="note-overlay-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Bottom Metadata Area -->
+      <div class="vector-meta-area">
+        <h3 class="vector-song-title" id="vector-modal-title">Enter Name of Song</h3>
+        <p class="vector-song-artist" id="vector-modal-artist">Band Name</p>
+      </div>
+      
+      <!-- Progress seek bar -->
+      <div class="vector-seek-container">
+        <div class="vector-seek-track" id="vector-modal-seek-track">
+          <div class="vector-seek-fill" id="vector-modal-seek-fill"></div>
+          <div class="vector-seek-handle" id="vector-modal-seek-handle"></div>
+        </div>
+        <div class="vector-time-row">
+          <span id="vector-modal-current-time">0:00</span>
+          <span id="vector-modal-total-duration">3:18</span>
+        </div>
+      </div>
+      
+      <!-- Volumetric Flat Playback Controls -->
+      <div class="vector-controls-area">
+        <button class="vector-btn-ctrl" id="vector-modal-prev" title="Previous Track">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+        <button class="vector-btn-ctrl vector-play-btn" id="vector-modal-play-pause" title="Play/Pause">
+          <svg viewBox="0 0 24 24" fill="currentColor" id="vector-modal-play-icon">
+            <polygon points="8 5 19 12 8 19 8 5"/>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" id="vector-modal-pause-icon" style="display:none;">
+            <rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>
+          </svg>
+        </button>
+        <button class="vector-btn-ctrl" id="vector-modal-next" title="Next Track">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Banner -->
+  <div class="toast-notification" id="toast-banner">Song added to favorites!</div>
+
+  <!-- Audio element (Hidden) -->
+  <audio id="audio-engine" preload="auto"></audio>
+
+  <!-- JavaScript Script Link -->
+  <script src="app.js"></script>
+</body>
+</html>
